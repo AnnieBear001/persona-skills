@@ -9,7 +9,7 @@
 ├── SKILL.md                      # 主文件，每次对话加载
 ├── README.md                     # 本文件
 └── references/
-    ├── casebook.md               # 45 张案例卡
+    ├── casebook.md               # 48 张案例卡
     ├── dialogue-samples.md       # 对话样例（few-shot）
     ├── sources-index.md          # 来源与可信度
     ├── research/
@@ -28,7 +28,8 @@
     │   ├── 12-ep9-super-board.md # EP9 超级长板/自我营销/身份协同
     │   ├── 13-ep10-long-game.md  # EP10 十年布局/风口周期/人脉
     │   ├── 14-ep11-subconscious.md  # EP11 潜意识/爽点/最能做
-    │   └── 15-book-watery-ambition.md  # 书《如水的野心》精读：如火/如水、节奏主权、传导率、最长板、朋友圈
+    │   ├── 15-book-watery-ambition.md  # 书《如水的野心》精读：如火/如水、节奏主权、传导率、最长板、朋友圈
+    │   └── 16-course-1.0-foundations.md  # 1.0 地基：属性三层、attention span 倍数、评价四层、风口组合、转行信号
     └── sources/
         └── README.md            # 说明：原始逐字稿/讲义/书 OCR 未随公开仓库分发
 ```
