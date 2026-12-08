@@ -76,38 +76,92 @@
 
 ## 安装
 
-### 方式一：装到全局（任何目录都能用）
+这是完整的谢胜子 skill（6 个心智模型、45 条决策启发式、45 张案例卡、精选引文），不是压缩版 prompt。装好后，AI 会用她的框架帮你做属性定位、赛道选择、搞钱与向上社交分析。
+
+> 这是公开内容的蒸馏，不是谢胜子本人，不能替代她的课程/咨询。她的观点有争议，skill 会如实保留。
+
+### 先选你用的工具
+
+| 你在用什么 | 推荐方法 |
+|---|---|
+| Claude Code / Cursor / Codex / OpenCode 等编码助手 | 方法一：`npx skills` 一行命令 |
+| WorkBuddy | 方法二：手动复制到 `~/.codebuddy/skills/` |
+| 只想先试试，不安装 | 方法三：复制体验版 Prompt |
+
+### 方法一：npx 命令（推荐）
+
+前提：Node.js ≥ 22.20。终端运行：
+
+```bash
+npx skills@latest add AnnieBear001/persona-skills \
+  --skill xieshengzi-perspective -g -y --full-depth
+```
+
+- `-g`：全局安装，所有项目都能用；去掉就只装当前项目。
+- `-y`：跳过确认，非交互。
+- `--full-depth`：这个仓库的 skill 在 `.claude/skills/` 子目录里，加上它确保能被找到。
+- 想先看看仓库里有什么：`npx skills@latest add AnnieBear001/persona-skills --list`
+- 装完重启工具即可触发。
+- 以后更新：`npx skills update`；查看已安装：`npx skills list`；卸载：`npx skills remove xieshengzi-perspective`。
+
+> 如果 `npx` 报错，或者你连 GitHub 克隆不稳定，直接用方法二。
+
+### 方法二：手动复制（WorkBuddy / 网络不稳时）
+
+先拿到仓库：
 
 ```bash
 git clone https://github.com/AnnieBear001/persona-skills.git
-cp -r persona-skills/.claude/skills/* ~/.claude/skills/
 ```
 
-Windows PowerShell：
+或者 GitHub 页面 → **Code → Download ZIP**，解压。
 
-```powershell
-git clone https://github.com/AnnieBear001/persona-skills.git
-Copy-Item -Recurse persona-skills\.claude\skills\* "$env:USERPROFILE\.claude\skills\"
-```
+然后把 `persona-skills/.claude/skills/xieshengzi-perspective` 整个文件夹复制到：
 
-### 方式二：只装谢胜子，到某个项目里
+- **Claude Code**：`~/.claude/skills/`（Windows：`C:\Users\你的名字\.claude\skills\`）
+- **WorkBuddy**：`~/.codebuddy/skills/`（Windows：`C:\Users\你的名字\.codebuddy\skills\`）
+- **只在某个项目里用**：复制到 `你的项目/.claude/skills/`
 
-```bash
-mkdir -p your-project/.claude/skills
-cp -r persona-skills/.claude/skills/xieshengzi-perspective your-project/.claude/skills/
-```
+复制完重启工具。确认装好：目标目录下有 `xieshengzi-perspective` 文件夹，里面有 `SKILL.md`。
 
-然后在那个目录打开 Claude Code，直接说：
+### 方法三：不安装，先试玩
 
-- 「用谢胜子的视角看看：我该不该辞职做自媒体？」
-- 「切到谢胜子，拆一下我这个人适合做什么。」
-- 「谢胜子会怎么劝一个 28 岁还在迷茫的女生？」
+打开 [`体验版-PROMPT.md`](.claude/skills/xieshengzi-perspective/体验版-PROMPT.md)，把里面那段 prompt 粘到任意 AI 的「系统提示 / 自定义指令」里。
 
-> 新装的 skill 可能需要重启一次 Claude Code 会话才会被加载。
+### 装好后怎么聊
 
-### 方式三：不装，直接复制体验版 Prompt
+直接说人话，不用喊命令：
 
-打开 [`体验版-PROMPT.md`](.claude/skills/xieshengzi-perspective/体验版-PROMPT.md)，把里面那段 prompt 粘到任意 AI 的「系统提示 / 自定义指令」里，就能先试玩。
+- 「切到谢胜子，我 35 岁被裁了，该不该躺平？」
+- 「用谢胜子的视角看看：我适合做自媒体吗？」
+- 「拆一下我这个人适合做什么。」
+- 「用你的方式怼我一下。」
+
+建议先说具体的（你现在在做什么、卡在哪），她会先反问你 1–3 个关键问题，再给判断和动作。空泛地问「我该怎么办」效果最差。
+
+### 三种模式
+
+| 模式 | 怎么触发 | 她做什么 |
+|---|---|---|
+| 诊断（默认） | 直接说你的处境 | 听你说、给定位和方案 |
+| 对练 | 说「用你的方式怼我」 | 直接指出你在自我感动 |
+| 拆解 | 说「拆一下 XX」 | 用框架拆人/拆案例/拆赛道 |
+
+### 常见问题
+
+**Q：装完没反应？**
+新装的 skill 需要重启一次会话才会被加载。重启后再说。
+
+**Q：怎么确认装好了？**
+看 `~/.claude/skills/` 或 `~/.codebuddy/skills/` 下面有没有 `xieshengzi-perspective` 文件夹，里面有 `SKILL.md` 就对了。
+
+**Q：想更新到最新版？**
+`npx skills update`；或者把 `persona-skills/.claude/skills/xieshengzi-perspective` 重新复制覆盖一遍。
+
+---
+
+来源仓库：https://github.com/AnnieBear001/persona-skills（MIT License）
+人物原话、课程与书籍版权归原作者/出版方所有，仅供个人学习与研究。
 
 ---
 
